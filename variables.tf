@@ -9,6 +9,11 @@ Required:
     - route_table_name
 Optional:
     - next_hop_in_ip_address
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +23,12 @@ EOT
     resource_group_name    = string
     route_table_name       = string
     next_hop_in_ip_address = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
