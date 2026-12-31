@@ -89,10 +89,10 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.routes : (
-        contains(["Internet", "None", "VirtualAppliance", "VirtualNetworkGateway", "VnetLocal"], v.next_hop_type)
+        contains(["Internet", "None", "VirtualAppliance", "VirtualApplianceEcmp", "VirtualNetworkGateway", "VnetLocal"], v.next_hop_type)
       )
     ])
-    error_message = "must be one of: \"Internet\", \"None\", \"VirtualAppliance\", \"VirtualNetworkGateway\", \"VnetLocal\""
+    error_message = "must be one of: \"Internet\", \"None\", \"VirtualAppliance\", \"VirtualApplianceEcmp\", \"VirtualNetworkGateway\", \"VnetLocal\""
   }
   validation {
     condition = alltrue([
